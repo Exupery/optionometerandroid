@@ -14,6 +14,7 @@ object Formatters {
     private val wholeNumber: NumberFormat = NumberFormat.getIntegerInstance(Locale.US)
     private val dateFormat = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", Locale.US)
     private val shortDateFormat = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.US)
+    private val monthDayFormat = DateTimeFormatter.ofPattern("MMM d", Locale.US)
     private val timeFormat = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
     private val dateTimeFormat = DateTimeFormatter.ofPattern("MMM d, h:mm a", Locale.US)
 
@@ -38,6 +39,10 @@ object Formatters {
     fun date(date: LocalDate): String = dateFormat.format(date)
 
     fun shortDate(date: LocalDate): String = shortDateFormat.format(date)
+
+    /** "Using Mon, Dec 14; no SPY options expiring Dec 12" */
+    fun substituteExpiration(symbol: String, requested: LocalDate, actual: LocalDate): String =
+        "Using ${shortDate(actual)}; no $symbol options expiring ${monthDayFormat.format(requested)}"
 
     /** "10:42 AM" today, otherwise "Dec 6, 3:15 PM", in the phone's time zone. */
     fun timestamp(instant: Instant, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): String {

@@ -136,8 +136,7 @@ private fun ResultsHeader(run: ScreenRun, now: Instant, landscape: Boolean) {
         }
         if (run.expiration.isSubstitute) {
             NoticeText(
-                "No ${run.symbol} options expire ${Formatters.shortDate(run.expiration.requested)}, " +
-                    "so ${Formatters.shortDate(run.expiration.actual)} is used instead",
+                Formatters.substituteExpiration(run.symbol, run.expiration.requested, run.expiration.actual),
             )
         }
         if (!landscape) {

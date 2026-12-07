@@ -58,6 +58,10 @@ class FormattersTest {
     fun dates() {
         assertEquals("Fri, Dec 11, 2026", Formatters.date(LocalDate.of(2026, 12, 11)))
         assertEquals("Fri, Dec 11", Formatters.shortDate(LocalDate.of(2026, 12, 11)))
+        assertEquals(
+            "Using Mon, Dec 14; no SPY options expiring Dec 12",
+            Formatters.substituteExpiration("SPY", LocalDate.of(2026, 12, 12), LocalDate.of(2026, 12, 14)),
+        )
     }
 }
 

@@ -131,8 +131,7 @@ fun ProbabilityChartScreen(viewModel: ProbabilityViewModel, onBack: () -> Unit) 
         ) {
             if (run.expiration.isSubstitute) {
                 NoticeText(
-                    "No ${run.symbol} options expire ${Formatters.shortDate(run.expiration.requested)}, " +
-                        "so ${Formatters.shortDate(run.expiration.actual)} is used instead",
+                    Formatters.substituteExpiration(run.symbol, run.expiration.requested, run.expiration.actual),
                 )
             }
             Text(
