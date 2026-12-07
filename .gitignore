@@ -52,3 +52,18 @@ out/
 .marketdataapitoken
 *.csv
 .claude/
+
+# Android
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+captures/
+.cxx/
+.externalNativeBuild/
+.navigation/
+/app/release/
+*.hprof
