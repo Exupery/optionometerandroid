@@ -12,6 +12,14 @@ enum class ResultColumn(val title: String, val numeric: Boolean) {
     TRADE("Trade", false),
 }
 
+/** Header text: the strikes column reads "Strike" when every trade has a single leg (e.g. naked puts). */
+fun ResultColumn.header(results: List<ScoredEvaluation>): String =
+    if (this == ResultColumn.STRIKES && results.isNotEmpty() && results.all { it.evaluation.trade.legs.size == 1 }) {
+        "Strike"
+    } else {
+        title
+    }
+
 /** "625 x BUY [PUT 698] - SELL [PUT 699]" */
 fun ScoredEvaluation.tradeText(): String = "${evaluation.contracts} x ${evaluation.trade.description()}"
 

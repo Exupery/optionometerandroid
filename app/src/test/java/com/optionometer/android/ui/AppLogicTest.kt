@@ -4,6 +4,7 @@ import com.optionometer.android.data.AppSettings
 import com.optionometer.android.ui.common.Formatters
 import com.optionometer.android.ui.screener.ResultColumn
 import com.optionometer.android.ui.screener.ScreenerFields
+import com.optionometer.android.ui.screener.header
 import com.optionometer.android.ui.screener.sortResults
 import com.optionometer.android.ui.screener.tradeText
 import com.optionometer.android.ui.settings.SettingsFields
@@ -147,5 +148,17 @@ class ResultSortingTest {
     @Test
     fun tradeText() {
         assertEquals("10 x BUY [PUT 695] - SELL [PUT 700]", results[0].tradeText())
+    }
+
+    @Test
+    fun strikesHeaderIsSingularForSingleLegTrades() {
+        val nakedPut = ScoredEvaluation(
+            results[0].evaluation.copy(trade = Trade(emptyList(), listOf(put(680.0)), 0.005)),
+            score = 0.0,
+        )
+        assertEquals("Strikes", ResultColumn.STRIKES.header(results))
+        assertEquals("Strike", ResultColumn.STRIKES.header(listOf(nakedPut)))
+        assertEquals("Strikes", ResultColumn.STRIKES.header(results + nakedPut))
+        assertEquals("Probability", ResultColumn.PROBABILITY.header(listOf(nakedPut)))
     }
 }

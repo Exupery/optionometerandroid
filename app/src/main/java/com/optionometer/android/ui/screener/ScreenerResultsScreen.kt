@@ -177,7 +177,7 @@ private fun ResultsTable(
         ) {
             columns.forEach { column ->
                 val arrow = if (column == sortColumn) (if (sortDescending) " ▼" else " ▲") else ""
-                HeaderCell(column.title + arrow, column, Modifier.clickable { onSort(column) })
+                HeaderCell(column.header(results) + arrow, column, Modifier.clickable { onSort(column) })
             }
         }
         LazyColumn(Modifier.fillMaxSize()) {
