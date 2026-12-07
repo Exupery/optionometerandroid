@@ -135,7 +135,7 @@ fun ProbabilityChartScreen(viewModel: ProbabilityViewModel, onBack: () -> Unit) 
                 )
             }
             Text(
-                "Chance ${run.symbol} finishes below each price · fetched ${Formatters.timestamp(run.fetchedAt)}" +
+                "Probability ${run.symbol} finishes below each price · fetched ${Formatters.timestamp(run.fetchedAt)}" +
                     if (run.curve.usesLowExtrapolation || run.curve.usesHighExtrapolation) " · dashed = estimated" else "",
                 style = MaterialTheme.typography.bodySmall,
                 color = OomColors.DisabledText,
