@@ -23,20 +23,63 @@ Put the Market Data token on the first line of `.marketdataapitoken` in the proj
 
 ## Building and installing on the phone
 
-The release build is the one to use day to day. It is minified, much smoother than a debug build, and still signed with the same key, so release and debug builds can replace each other.
+These steps install the app from this PC onto the phone over a USB cable, using Android Studio. They are written for a Samsung Galaxy; other Android phones are similar, but some menu names differ.
 
-### One-time phone setup (Samsung Galaxy)
+Install the **release** build. It is minified, much smoother than a debug build, and still signed with the same key, so release and debug builds can replace each other.
 
-1. Settings → About phone → Software information → tap **Build number** 7 times to enable Developer options.
-2. Settings → Developer options → turn on **USB debugging**. Or turn on **Wireless debugging** and pair from Android Studio: Device Manager → Pair devices using Wi-Fi.
+Before starting, create `.marketdataapitoken` (see [API token](#api-token)). The token is built into the app.
 
-### Install or update
+### 1. Turn on Developer options (once)
 
-- **Android Studio:** File → Open → this folder. In the **Build Variants** panel, set `app` to `release`, select the phone, and click Run.
-- **Command line (Windows):** connect the phone, then run `gradlew.bat installRelease`.
-- **Without a cable:** run `gradlew.bat assembleRelease`, copy `app\build\outputs\apk\release\app-release.apk` to the phone (e.g. Dropbox), and tap it to install.
+Settings → About phone → Software information → tap **Build number** 7 times, entering the phone's PIN if asked. The phone says "Developer mode has been turned on", and **Developer options** now appears at the bottom of Settings.
 
-Updates use the same steps. Android upgrades the app in place and keeps its settings, as long as the app ID (`com.optionometer.android`) and the signing key stay the same.
+### 2. Prepare and connect the phone (every install)
+
+1. **Turn off Auto Blocker.** Settings → Security and privacy → **Auto Blocker** → turn it off. If **Maximum restrictions** is shown, turn that off too. Confirm with your PIN or fingerprint. While Auto Blocker is on, USB debugging is greyed out with "Blocked by Auto Blocker", and the phone refuses apps installed from the PC. Auto Blocker **turns itself back on after 30 minutes**, so do this right before installing, and do it again if the install takes longer.
+2. **Turn on USB debugging.** Settings → **Developer options**. Check that the switch at the top of the screen is **On**, then scroll down to **USB debugging**. If it is off, turn it on and tap **OK** on the warning. It may have been switched off since the last install.
+3. Unlock the phone and plug it into the PC with a USB cable. Some cables only charge: if the phone doesn't appear in Windows File Explorer under **This PC**, try another cable.
+4. If the phone shows a USB notification (such as "Charging this device via USB"), tap it and choose **Transferring files / Android Auto**.
+5. The first time, the phone asks **Allow USB debugging?** Tick **Always allow from this computer** and tap **Allow**. If this never appears, see [Troubleshooting](#troubleshooting).
+
+### 3. Install with Android Studio
+
+1. **Open the project.** Start Android Studio. The first time, choose File → Open, select this folder (`C:\Users\mf\workspace\optionometermobile`), and click **Trust Project** if asked. Wait for the Gradle sync to finish, which can take several minutes the first time: a progress bar at the bottom right of the window shows while it runs.
+2. **Choose the release build (once).** Open the **Build Variants** panel: View → Tool Windows → **Build Variants**, or its icon in the toolbar on the left edge of the window. In the `:app` row, set **Active Build Variant** to **release**. Android Studio remembers this setting.
+3. **Choose the phone.** In the toolbar at the top of the window, just left of `app ▾` and the green ▶ button, is the device dropdown. It shows the emulator (e.g. **Medium Phone API 37.0**) or **No Devices**. Click it and choose your phone. Samsung phones are listed by model number (an S24 is **SM-S921…**). If the phone isn't listed, see [Troubleshooting](#troubleshooting).
+4. **Click the green ▶ Run button** (or press Shift+F10). The first release build takes a few minutes; progress shows at the bottom of the window. When it finishes, the app installs and opens on the phone. From then on it is in the phone's app drawer as **Optionometer**.
+5. **Unplug the phone.** Nothing else is needed: the app doesn't need the cable or Android Studio to run, and Auto Blocker turns itself back on within 30 minutes.
+
+### Updating
+
+Install a new version the same way: do all of "Prepare and connect the phone", then in Android Studio choose the phone in the device dropdown and click ▶. Android upgrades the app in place and keeps its settings, as long as the app ID (`com.optionometer.android`) and the signing key stay the same.
+
+### Other ways to install
+
+- **Command line (Windows):** connect the phone as in "Connect the phone" above, then in Command Prompt run:
+  ```
+  cd C:\Users\mf\workspace\optionometermobile
+  set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
+  gradlew.bat installRelease
+  ```
+  This installs the app but doesn't open it.
+- **Wireless debugging (no cable):** the phone and the PC must be on the same Wi-Fi network. In Android Studio, open the device dropdown and choose **Pair Devices Using Wi-Fi**. On the phone, go to Developer options, tap the words **Wireless debugging** (not only its switch) to open its screen, turn it on, tap **Pair device with QR code**, and scan the code Android Studio shows. Then choose the phone in the device dropdown and click ▶.
+- **Copy the APK to the phone:** run `gradlew.bat assembleRelease` (with `JAVA_HOME` set as above), copy `app\build\outputs\apk\release\app-release.apk` to the phone (e.g. via Dropbox), and tap it on the phone. Auto Blocker must be off. Android asks you to let the app you tapped it in (e.g. My Files) install apps: allow it. If Google Play Protect warns about an unrecognized app, choose to install anyway.
+
+### Troubleshooting
+
+**The phone isn't in Android Studio's device dropdown.** In Command Prompt, run:
+
+```
+%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe devices
+```
+
+- **Nothing is listed:** if the phone does show in File Explorer, USB debugging is off. In Developer options, check that both the switch at the top and **USB debugging** are on. If they already are, turn USB debugging off and on again while the phone is plugged in and unlocked, and watch for **Allow USB debugging?** If the phone doesn't show in File Explorer either, try another cable or USB port, then install Samsung's **Android USB Driver for Windows** from Samsung's developer website.
+- **`unauthorized`:** the **Allow USB debugging?** prompt wasn't accepted. Unlock the phone and look for it. If it doesn't appear, go to Developer options → **Revoke USB debugging authorizations**, then unplug the phone and plug it back in.
+- **`device`:** the phone is connected. Open the device dropdown again (the phone can take a few seconds to show up), or restart Android Studio.
+
+**USB debugging is greyed out with "Blocked by Auto Blocker".** Auto Blocker is on, possibly because it turned itself back on after 30 minutes. Turn it off again (see "Prepare and connect the phone").
+
+**The install fails because of a signature mismatch.** The app on the phone was signed with a different key (see "Signing key" below). Uninstall it from the phone and install again. Uninstalling deletes the app's settings.
 
 ### Signing key
 
